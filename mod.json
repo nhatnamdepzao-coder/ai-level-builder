@@ -8,21 +8,21 @@
     },
     "id": "nhatnamvz.ai-level-builder",
     "name": "AI Level Builder",
-    "version": "v1.0.0",
+    "version": "v1.1.0",
     "developer": "NhatNamVz",
     "description": "Chat with AI inside the Level Editor to generate Geometry Dash objects.",
     "settings": {
         "api-key": {
-            "name": "Gemini API Key",
-            "description": "Your Google Gemini API key from Google AI Studio.",
+            "name": "Claude API Key",
+            "description": "Your Anthropic Claude API key from console.anthropic.com.",
             "type": "string",
             "default": ""
         },
         "model": {
-            "name": "Gemini Model",
-            "description": "Model name to use (e.g. gemini-2.5-flash).",
+            "name": "Claude Model",
+            "description": "Model name to use (e.g. claude-sonnet-4-20250514).",
             "type": "string",
-            "default": "gemini-2.5-flash"
+            "default": "claude-sonnet-4-20250514"
         }
     }
 }

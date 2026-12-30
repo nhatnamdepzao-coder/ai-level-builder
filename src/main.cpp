@@ -101,35 +101,35 @@ protected:
 
         auto apiKey = Mod::get()->getSettingValue<std::string>("api-key");
         if (apiKey.empty()) {
-            this->setStatus("Set Gemini API Key in Mod Settings!");
+            this->setStatus("Set Claude API Key in Mod Settings!");
             return;
         }
 
         auto model = Mod::get()->getSettingValue<std::string>("model");
-        if (model.empty()) model = "gemini-2.5-flash";
+        if (model.empty()) model = "claude-sonnet-4-20250514";
 
         this->setStatus("Generating...");
         m_sendBtn->setEnabled(false);
 
-        std::string url = fmt::format(
-            "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent?key={}",
-            model, apiKey
-        );
+        std::string url = "https://api.anthropic.com/v1/messages";
 
-        std::vector<matjson::Value> contents;
-        contents.push_back(matjson::makeObject({
-            {"parts", makeTextParts(prompt)}
+        std::vector<matjson::Value> messages;
+        messages.push_back(matjson::makeObject({
+            {"role", "user"},
+            {"content", prompt}
         }));
 
         matjson::Value body = matjson::makeObject({
-            {"systemInstruction", matjson::makeObject({
-                {"parts", makeTextParts(SYSTEM_PROMPT)}
-            })},
-            {"contents", matjson::Value(std::move(contents))}
+            {"model", model},
+            {"max_tokens", 4096},
+            {"system", std::string(SYSTEM_PROMPT)},
+            {"messages", matjson::Value(std::move(messages))}
         });
 
         auto req = web::WebRequest();
         req.header("Content-Type", "application/json");
+        req.header("x-api-key", apiKey);
+        req.header("anthropic-version", "2023-06-01");
         req.bodyJSON(body);
 
         m_listener.spawn(req.post(url), [this](web::WebResponse res) {
@@ -147,6 +147,10 @@ protected:
                         return;
                     }
                 }
+                if (auto rawErr = res.string(); rawErr.isOk() && !rawErr.unwrap().empty()) {
+                    this->setStatus(fmt::format("Err {}: {}", res.code(), rawErr.unwrap()));
+                    return;
+                }
                 this->setStatus(fmt::format("HTTP Error: {}", res.code()));
                 return;
             }
@@ -158,7 +162,7 @@ protected:
             }
 
             auto& root = jsonRes.unwrap();
-            auto textOpt = root["candidates"][0]["content"]["parts"][0]["text"].asString();
+            auto textOpt = root["content"][0]["text"].asString();
             if (textOpt.isErr()) {
                 this->setStatus("No output from AI.");
                 return;
