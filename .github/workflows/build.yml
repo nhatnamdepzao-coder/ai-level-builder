@@ -15,6 +15,6 @@ jobs:
         platform: [android64, android32]
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@v4
+      - uses: geode-sdk/build-geode-mod@main
         with:
           platform: ${{ matrix.platform }}
