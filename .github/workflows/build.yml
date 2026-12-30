@@ -3,13 +3,18 @@ name: Build Geode Mod
 on:
   push:
     branches: [ main, master ]
-  pull_request:
   workflow_dispatch:
 
 jobs:
   build:
-    uses: geode-sdk/build-geode-mod/.github/workflows/build-mod.yml@v4
-    with:
-      platforms: |
-        android64
-        android32
+    name: Build (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [android64, android32]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@v4
+        with:
+          platform: ${{ matrix.platform }}
