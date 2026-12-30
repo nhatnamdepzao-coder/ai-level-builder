@@ -1,0 +1,28 @@
+{
+    "geode": "4.0.0",
+    "gd": {
+        "android": "2.2074",
+        "win": "2.2074",
+        "mac": "2.2074",
+        "ios": "2.2074"
+    },
+    "id": "nhatnamvz.ai-level-builder",
+    "name": "AI Level Builder",
+    "version": "v1.0.0",
+    "developer": "NhatNamVz",
+    "description": "Chat with AI inside the Level Editor to generate Geometry Dash objects.",
+    "settings": {
+        "api-key": {
+            "name": "Gemini API Key",
+            "description": "Your Google Gemini API key from Google AI Studio.",
+            "type": "string",
+            "default": ""
+        },
+        "model": {
+            "name": "Gemini Model",
+            "description": "Model name to use (e.g. gemini-2.5-flash).",
+            "type": "string",
+            "default": "gemini-2.5-flash"
+        }
+    }
+}
